@@ -1,0 +1,4 @@
+# Only the checkers need these (check_talk.py, capture_steps.py). Building a deck needs Python 3 alone.
+# After installing: python -m playwright install chromium
+playwright>=1.40
+pillow>=10
