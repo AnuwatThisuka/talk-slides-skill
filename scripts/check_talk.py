@@ -8,7 +8,7 @@ Writes shots/k01.png ... and shots/contact.png (all slides on one sheet), and pr
          content running into the source line / footer, forbidden words (e.g. a client's name)
          a source line too long for its one line in the footnote zone
   WARN   takeaway bar (.mech) on more than ~1 slide in 8, headline wraps to 2+ lines, a sub-heading (.kk), slide text over ~520 characters, data-s on a slide
-         without a 3D/scene element, long source lines
+         without a 3D/scene element, long source lines, numbers on a slide with no source or label
 Exit code 1 when any ERROR is found. Needs Playwright + Chromium.
 """
 import argparse
@@ -53,6 +53,9 @@ PROBE = r"""
   if (s.querySelector('.hd .kk')) warn.push('sub-heading (.kk) found: house style is headline only; fold its key term into the headline');
   const body = [...s.querySelectorAll(':scope > *:not(.src):not(.ft):not(aside):not(.concept)')].map(e => e.innerText).join(' ').replace(/\s+/g,' ');
   if (body.length > 850) warn.push(`dense: ${body.length} characters`);
+  if (s.querySelector('.hd') && !s.querySelector('.src,.concept,.csr,.kavsrc') &&
+      /\d[\d,.]*\s*(%|บาท|ล้าน|พัน|หมื่น|แสน|เท่า|ดอลลาร์|ชั่วโมง|นาที|คน|ราย)|\d{3,}/.test(body))
+    warn.push('numbers on the slide but no src= (or concept= label for made-up numbers): every number needs its source (ignore if the source is written inside the slide text)');
   if (s.querySelector('[data-s]') && !s.querySelector('.m3,.w3,canvas,[data-scene]')) warn.push('click steps on a slide without a 3D/scene element (mark an explainer scene with data-scene)');
   const src = s.querySelector('.src'); if (src && src.innerText.length > 140) warn.push(`long source line (${src.innerText.length} chars): keep publisher + date, move the rest to notes`);
   if (src && src.scrollWidth > src.clientWidth + 2) out.push(`source line cut off (one line, left of the label): "${src.innerText.slice(0, 50)}" - shorten it, move the rest to notes`);

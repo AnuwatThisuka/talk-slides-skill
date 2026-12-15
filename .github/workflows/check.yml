@@ -1,0 +1,30 @@
+name: check
+on: [push, pull_request]
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
+      - name: Build the example deck (plex and google-sans)
+        run: |
+          python scripts/example_talk.py /tmp/example.html
+          sed 's/affiliation="หน่วยงานของผู้บรรยาย")/affiliation="หน่วยงานของผู้บรรยาย", font="google-sans", minutes=20)/' scripts/example_talk.py > scripts/_ci_gs.py
+          python scripts/_ci_gs.py /tmp/example-gs.html
+      - name: Check every slide (fails on any ERROR)
+        run: |
+          python scripts/check_talk.py /tmp/example.html --out /tmp/check
+          python scripts/check_talk.py /tmp/example-gs.html --out /tmp/check-gs
+      - name: Exports
+        run: python scripts/export_deck.py /tmp/example.html --pdf /tmp/example.pdf --pptx /tmp/example.pptx --script /tmp/script.md --minutes 20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: check-shots
+          path: |
+            /tmp/check/contact.png
+            /tmp/check-gs/contact.png
+            /tmp/example.pdf

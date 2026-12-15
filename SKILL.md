@@ -33,6 +33,9 @@ Paths are relative to this skill's base directory.
 | `requirements.txt` | Python packages for the checkers (Playwright, Pillow) |
 | `scripts/talkkit.py` | Python builder: `Talk` (cover, slide, divider, statement, closing, build), icons, QR, CSS-3D helpers |
 | `scripts/example_talk.py` | A 7-slide talk that builds and passes the check; copy it to start |
+| `scripts/export_deck.py` | PDF · PNG per slide · picture-PPTX with notes · speaker-script draft with [คลิก] marks and a time plan |
+| `scripts/add_font.py` | Embeds any Google Font into `assets/` for `Talk(font=...)` |
+| `assets/handout-template.html` | The handout page: edit only its `D = {...}` block |
 | `scripts/check_talk.py` | Screenshots every slide, reports overflow / JS errors / forbidden words, writes `contact.png` |
 | `references/content-rules.md` | Audience, headlines, sources, privacy, story shape. **Read before writing any slide.** |
 | `references/layouts.md` | 18 real layouts with HTML (hook, hero number, myths, criteria, cases, own project, budget, start + QR…) |
@@ -43,7 +46,7 @@ Paths are relative to this skill's base directory.
 | `references/scene-calls.md` | One demo call of every builder (a neutral online-shop example), to see the shape of the arguments |
 | `scripts/capture_steps.py` | Screenshots one slide after every click and at set times, plus a montage, to check motion |
 | `references/script-and-handout.md` | Speaker script document, handout page + QR, pre-talk checklist |
-| `assets/` | `talk.css`, `fonts.css` (IBM Plex Sans Thai, embedded), `fonts-google-sans.css` (Google Sans, embedded, for `font="google-sans"`), `runtime.js`, `three.r149.min.js`, `icons.json`, `scenes/*.example.js` |
+| `assets/` | `talk.css`, `fonts.css` (IBM Plex Sans Thai, embedded), `fonts-<key>.css` (other embedded fonts, one per `font=` key), `runtime.js`, `three.r149.min.js`, `icons.json`, `scenes/*.example.js` |
 
 ## 1. Collect the brief (one round of questions)
 
@@ -52,8 +55,13 @@ Ask only for what the request does not already give, except the first two items,
   The user types them for every deck. Never fill them in yourself: not from `speaker.md`, an earlier
   deck, the examples or the user's account. Until the user answers, use `ชื่อผู้บรรยาย` (the checker
   warns while it is there).
-- **Font**, as a choice: IBM Plex Sans Thai (default, rounder Thai with loops) or Google Sans
-  (loopless modern Thai). Pass the answer as `font="plex"` or `font="google-sans"`.
+- **Font**, as a choice (all embedded, Thai + Latin): IBM Plex Sans Thai `plex` (default, Thai with
+  loops) · Google Sans `google-sans` (loopless, modern) · Sarabun `sarabun` (the government-document
+  font, formal) · Noto Sans Thai `noto-sans-thai` (neutral, loopless) · Prompt `prompt` (loopless,
+  bold headlines). Another Google Font when the user names one: `python3 scripts/add_font.py "Name"`.
+- Logos the organiser or the speaker's organisation require (image files → `logos=[...]`; ask whether
+  they must be on every slide → `logo_every=True`), and whether the organiser wants a PDF, PNG or PPTX
+  copy (§6).
 - Event name, date, time slot and venue; who the audience is; the title the organiser announced
 - Length (default 60 min = ~50 speaking + 10 Q&A) and what the speakers before and after cover
 - What the audience should do after the talk (the "start tomorrow" slide is built from it)
@@ -86,7 +94,8 @@ directory shown when the skill loaded + `/scripts`. Then write the talk:
 
 ```python
 t = Talk(title=..., event=..., date="13 พ.ย. 2569", speaker="<name the user typed>",
-         affiliation="<affiliation the user typed>", accent="#F5A524", font="plex")
+         affiliation="<affiliation the user typed>", accent="#F5A524", font="plex",
+         logos=[], minutes=50)   # logos: organiser image files; minutes: speaking time for the P timer
 t.cover(kicker, title, sub=None, art="", notes="", steps=False)
 t.slide(body_html, notes="", src=None, concept=None, steps=False, dark=False, cls="", accent=None)
 #   body_html usually starts with t.head(headline); cls="static" for reference-only pages
@@ -120,9 +129,9 @@ network once on a new machine: Lucide icons beyond the bundled set come from the
   fill and as a highlighter behind black text on white slides, never as text on white (too faint).
   Red and green keep their meaning (wrong/right). Use it when the user asks for this palette or a
   black-and-yellow look; in your own new CSS follow the same rule.
-- Font: default is IBM Plex Sans Thai. `Talk(..., font="google-sans")` switches the whole deck,
-  notes and canvas scenes to Google Sans (Thai + Latin, weights 400–700, embedded so the deck
-  stays offline). Use the font the user chose in the brief. In your own CSS write
+- Font: `Talk(..., font=<key>)` with the key the user chose in the brief switches the whole deck,
+  notes and canvas scenes (weights 400–700; Plex also 300), embedded so the deck stays offline.
+  In your own CSS write
   `"IBM Plex Sans Thai"` as usual: the build swaps it for the chosen font.
 - Short slots (20–30 min) and talks without an own project: content-rules §5 says what to drop.
 - Icons: `{{ic:name}}` with Lucide names (lucide.dev). One functional icon per card or step. The token
@@ -178,7 +187,10 @@ Fix by shortening text or splitting the slide, never by shrinking the font.
 
 ## 6. Deliver
 
-Send the HTML. Reply briefly in Thai: slide count and the Parts with their timing; which slides wait
+Send the HTML. When the organiser asks for other files, or as a backup on a USB stick, export them
+(`python3 scripts/export_deck.py <deck>.html --pdf <deck>.pdf --png work/png --pptx <deck>.pptx`).
+PDF and PPTX are pictures of each slide in its final state: say so, and send the PPTX only when the
+organiser's machine cannot open the HTML (animation and 3D do not move in it). Reply briefly in Thai: slide count and the Parts with their timing; which slides wait
 for a click and which play by themselves; what is labelled as invented; anything still unsourced.
 Then offer the speaker script and the handout (`references/script-and-handout.md`) and give the
 pre-talk checklist from that file (share the handout publicly, test the QR logged out, run the deck

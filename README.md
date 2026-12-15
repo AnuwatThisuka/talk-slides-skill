@@ -23,7 +23,13 @@ Then ask, for example: "ทำสไลด์บรรยายเรื่อ�
 4. It builds the deck from `work/talk.py` and checks every slide with `scripts/check_talk.py`.
 
 The deck is a single HTML file that runs offline: → / Space next, ← back, F full screen,
-N speaker notes, `?all` in the URL shows every slide in its final state (for printing to PDF).
+P presenter window (notes, timer, next slide), N notes, B black screen, `?all` every slide in its
+final state, `?auto=8` loops by itself for a booth screen.
+
+Other files: `scripts/export_deck.py` makes a PDF, PNGs, a picture-PPTX with notes, or a speaker-script
+draft; `assets/handout-template.html` is the handout page; fonts: IBM Plex Sans Thai, Google Sans,
+Sarabun, Noto Sans Thai, Prompt, or any Google Font via `scripts/add_font.py`; organiser logos via
+`Talk(logos=[...])`.
 
 ## Files
 

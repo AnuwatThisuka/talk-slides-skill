@@ -4,8 +4,11 @@ Offer both once the deck is approved. Make them only when the speaker wants them
 
 ## Speaker script (a document the speaker reads and edits)
 
-Make it as a doc (the docs connector / Claude Docs when available; otherwise a .docx or Markdown file
-in the session folder). Structure:
+Start from the draft `python3 scripts/export_deck.py <deck>.html --script work/script.md --minutes 50`:
+it has one **[หน้า N · headline]** line per slide with its notes, the right number of **[คลิก n]**
+marks, a time plan (minutes per slide and "finish by minute") and the pre-talk checklist. Rewrite the
+notes into spoken sentences, then make it a doc (the docs connector / Claude Docs when available;
+otherwise a .docx or the Markdown file itself). Structure:
 
 1. Title, event, date, slot (e.g. 10.00–11.00), venue.
 2. "วิธีใช้สคริปต์": [คลิก] = press → once; pages without [คลิก] need no click; scenes that loop by
@@ -28,7 +31,10 @@ Docs connector note: one update call accepts about 32 KB. Write a long script in
 
 ## Handout + QR
 
-A small public web page the audience opens from the QR on the "start tomorrow" slide:
+A small public web page the audience opens from the QR on the "start tomorrow" slide. Copy
+`assets/handout-template.html` and edit only its `D = {...}` block: speaker and affiliation as the
+user typed them, steps, checklist, prompts ([ช่องเติม] is highlighted), the time calculator, rules,
+tools; set a section to `null` to hide it. Usual content:
 - the checklist for choosing the first task, 3–5 ready-to-copy prompts in Thai with blanks to fill,
   a short list of free tools, and the speaker's name. No client names, no internal links.
 - Publish as an Artifact (or the speaker's own site). It starts private: tell the speaker to share it
@@ -40,5 +46,10 @@ A small public web page the audience opens from the QR on the "start tomorrow" s
 
 - Open the HTML on the presentation machine, offline, in Chrome or Edge, full screen (F). Check the 3D
   slides render (WebGL) and the click slides step correctly.
-- Keys: → / Space next · ← back · F full screen · N speaker notes · Home / End. Clicking the left fifth of
-  the screen goes back. Add `?all` to the URL to see every slide in its final state (also for Print to PDF).
+- Keys: → / Space / PageDown (clickers) next · ← back · F full screen · P presenter window (current
+  and next slide, notes, elapsed time, time left when `Talk(minutes=...)` is set; R restarts the clock)
+  · N notes on the slide screen · B or . black screen · Home / End. Clicking the left fifth of the
+  screen goes back. `?all` shows every slide in its final state; `?auto=8` advances every 8 s and loops
+  (booth or open-house screen). With two screens: open P, drag it to the laptop screen, put the deck
+  full screen on the projector.
+- Keep the PDF from `export_deck.py` on a USB stick in case the venue machine fails.

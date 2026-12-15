@@ -38,6 +38,26 @@ def _read(name):
         return f.read()
 
 
+def fonts():
+    """Font keys -> embedded CSS file in assets/: "plex" plus every fonts-<key>.css."""
+    f = {"plex": "fonts.css"}
+    for n in sorted(os.listdir(ASSETS)):
+        m = re.fullmatch(r"fonts-(.+)\.css", n)
+        if m:
+            f[m.group(1)] = n
+    return f
+
+
+def _data_uri(path):
+    import base64
+    mime = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "svg": "image/svg+xml",
+            "webp": "image/webp"}.get(path.rsplit(".", 1)[-1].lower())
+    if not mime or not os.path.isfile(path):
+        raise SystemExit(f"logo not found or not png/jpg/svg/webp: {path}")
+    with open(path, "rb") as f:
+        return f"data:{mime};base64," + base64.b64encode(f.read()).decode()
+
+
 # ---------------------------------------------------------------- icons
 _ICONS = json.loads(_read("icons.json"))
 
@@ -146,12 +166,13 @@ def model(inner, height=600, rx=60, rz=-28, sway=6, k=1.0, cy="55%", cls="", sty
 class Talk:
     THEMES = {"electric": "#FFD60A"}   # name -> its single accent
 
-    FONTS = {"plex": ("fonts.css", '"IBM Plex Sans Thai"'),
-             "google-sans": ("fonts-google-sans.css", '"Google Sans"')}
-
     def __init__(self, title, event, date, speaker, affiliation="", accent=None, lang="th", theme=None,
-                 font="plex"):
-        """font="plex" (IBM Plex Sans Thai, default) or "google-sans" (Google Sans, Thai + Latin); both embedded.
+                 font="plex", logos=(), logo_every=False, minutes=None):
+        """font = a key of fonts(): "plex" (IBM Plex Sans Thai, default) or any assets/fonts-<key>.css
+        (bundled: google-sans, sarabun, noto-sans-thai, prompt; add more with scripts/add_font.py).
+        logos = image files (png/jpg/svg/webp) of the organiser or affiliation, shown on the cover and
+        closing; logo_every=True also puts them small in every slide footer.
+        minutes = speaking time, used by the presenter view (P) to show time left.
         theme=None: the SME-talk look (amber/teal/violet/blue accents per Part).
         theme="electric": Black #111111 · Graphite #4A4A4A · Electric Yellow #FFD60A, one accent for the
         whole deck (per-slide accent= is overridden), yellow as highlighter on white slides."""
@@ -161,9 +182,11 @@ class Talk:
         self.theme = theme
         if not (speaker or "").strip():
             raise SystemExit("speaker is empty: ask the user to type the name shown on the cover")
-        if font not in self.FONTS:
-            raise SystemExit(f"unknown font {font}; choose from {list(self.FONTS)}")
+        if font not in fonts():
+            raise SystemExit(f"unknown font {font}; choose from {list(fonts())}")
         self.font = font
+        self.logos = [_data_uri(f) for f in logos]
+        self.logo_every, self.minutes = logo_every, minutes
         accent = accent or (self.THEMES[theme] if theme else "#F5A524")
         if theme == "electric":
             BOX_COLOR = "#4A4A4A"
@@ -197,9 +220,15 @@ class Talk:
         self.scripts.append(js)
         self.three = self.three or three
 
+    def _logos(self, cls):
+        if not self.logos:
+            return ""
+        return f'<div class="{cls}">' + "".join(f'<img src="{u}" alt="">' for u in self.logos) + "</div>"
+
     def _foot(self):
+        lg = self._logos("ftlogo") if self.logo_every else ""
         return (f'<div class="ft"><span>{self.event} · {self.date}</span><span>{self.speaker}</span>'
-                f'<b>{{{{pn}}}}</b></div>')
+                f'{lg}<b>{{{{pn}}}}</b></div>')
 
     # ---- slide types
     def slide(self, body, notes="", src=None, concept=None, steps=False, dark=False, cls="", accent=None):
@@ -223,7 +252,7 @@ class Talk:
         artw = f'<div class="cv-3d">{art}</div>' if art else ""
         self._add(f'<section class="s dark" style="--pc:{self.accent}"><div class="cover-bg"></div><div class="gridbg"></div>\n'
                   f'<div class="cv"><div class="kick a" style="--d:.1s">{kicker}</div>'
-                  f'<h1 class="a" style="--d:.25s">{title}</h1>{sub}{who}</div>{artw}',
+                  f'<h1 class="a" style="--d:.25s">{title}</h1>{sub}{who}</div>{artw}{self._logos("cvlogo a")}',
                   notes, steps, "cover")
 
     def divider(self, no, title, sub="", icon="sparkles", notes="", accent=None):
@@ -246,7 +275,7 @@ class Talk:
         artw = f'<div class="cv-3d">{art}</div>' if art else ""
         self._add(f'<section class="s dark" style="--pc:{accent or self.accent}"><div class="cover-bg"></div><div class="gridbg"></div>\n'
                   f'<div class="cv end"><div class="kick a" style="--d:.1s">{kicker}</div>'
-                  f'<h1 class="a" style="--d:.25s">{title}</h1>{who}{extra}</div>{artw}',
+                  f'<h1 class="a" style="--d:.25s">{title}</h1>{who}{extra}</div>{artw}{self._logos("cvlogo a")}',
                   notes, steps, "closing")
 
     def _add(self, opened_html, notes, steps, kind):
@@ -303,7 +332,8 @@ class Talk:
                 raise SystemExit(("talk.css" if k == 0 else f"t.css() block {k}") + " has unbalanced braces: "
                                  "the rules after it would be ignored by the browser")
         theme_css = _read(f"themes/{self.theme}.css") if self.theme else ""
-        ffile, fam = self.FONTS[self.font]
+        ffile = fonts()[self.font]
+        fam = '"' + re.search(r'font-family:\s*"([^"]+)"', _read(ffile)).group(1) + '"'
         swap = lambda x: x.replace('"IBM Plex Sans Thai"', fam)  # also reaches t.css() and canvas fonts in scenes
         css = _read(ffile) + "\n" + swap(_read("talk.css") + "\n" + theme_css + "\n" + "\n".join(self.extra_css))
         js = "<script>" + _read("runtime.js") + "</script>"
@@ -312,7 +342,8 @@ class Talk:
         js += "".join(f"<script>{swap(s)}</script>" for s in self.scripts)
         doc = (f'<!doctype html><html lang="{self.lang}"><head><meta charset="utf-8">'
                f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-               f'<title>{_html.escape(self.title)}</title><style>{css}</style></head><body>{sprite}'
+               f'<title>{_html.escape(self.title)}</title><style>{css}</style></head>'
+               f'<body data-min="{self.minutes or ""}">{sprite}'
                f'<div id="vp"><div id="stage">{body}</div></div><div id="bar"><i></i></div>'
                f'<div id="notes"></div>{js}</body></html>')
         with open(out, "w", encoding="utf-8") as f:

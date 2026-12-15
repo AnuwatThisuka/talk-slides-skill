@@ -243,6 +243,10 @@ html:lang(en) .src::before{content:"Source"}
 #bar{position:fixed;left:0;right:0;bottom:0;height:3px;z-index:5}#bar i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
 #notes{position:fixed;left:0;right:0;bottom:3px;max-height:42vh;overflow:auto;background:rgba(10,10,12,.96);color:#E7E7EA;font:19px/1.65 "IBM Plex Sans Thai",sans-serif;padding:18px 30px;white-space:pre-wrap;display:none;z-index:6}
 #notes.shown{display:block}
+#blk{position:fixed;inset:0;background:#000;z-index:9;display:none}#blk.on{display:block}
+.cvlogo{position:absolute;top:48px;right:90px;z-index:3;display:flex;gap:14px;--d:.7s}
+.cvlogo img{height:64px;max-width:260px;object-fit:contain;background:#fff;border-radius:12px;padding:8px 12px}
+.ftlogo{display:flex;gap:10px;margin-left:auto;align-items:center}.ftlogo img{height:22px;max-width:120px;object-fit:contain}.ftlogo+b{margin-left:0}
 @page{size:1600px 900px;margin:0}
 @media print{
  html,body{overflow:visible;background:none;height:auto}
@@ -251,7 +255,7 @@ html:lang(en) .src::before{content:"Source"}
  .s{position:relative;opacity:1;visibility:visible;height:900px;break-after:page;transition:none}
  .a,[data-s],.st,.res{opacity:1!important;transform:none!important;transition:none!important;visibility:visible!important}
  .fill,.cfill{width:var(--w)!important;transition:none!important}
- #bar,#notes{display:none}
+ #bar,#notes,#blk{display:none}
 }
 .box.scan>i{background:color-mix(in srgb,var(--c) 32%,transparent)!important;animation:scan 1.6s ease-in-out infinite}
 /* overview map */

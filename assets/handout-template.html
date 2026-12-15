@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handout</title>
+<meta name="claude:search" content="Handout page for a talk: a short start-tomorrow plan, a tick-box checklist, ready-to-copy prompts with highlighted blanks, an optional time-saved calculator, ground rules and a list of tools. Deep-green and white layout built for phones opened from a QR code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1714);--ink:light-dark(#10201c,#eef5f1);--mute:light-dark(#53625d,#a9b8b2);--line:light-dark(#dfe6e3,#24342f);--card:light-dark(#f4f7f5,#14231f);--deep:#00463c;--lime:#e6f5c8;--coral:#ff6f59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1000px;margin:0 auto}
+h1,h2,h3{line-height:1.2;margin:0}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+h2{font-size:clamp(24px,4vw,32px);font-weight:700;margin-bottom:8px}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.top{background:var(--deep);color:#fff}
+.top .who{color:var(--lime);font-size:15px;margin-bottom:14px}
+.top .lead{max-width:640px;margin-top:12px;color:#d9ece4}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.steps div{background:#0b5a4e;border-radius:18px;padding:18px;display:grid;gap:6px}
+.steps b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lime);color:var(--deep);font-size:22px}
+.steps h3{color:#fff}.steps p{color:#cfe5dc;font-size:15.5px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.nav a{color:var(--lime);text-decoration:none;border:1.5px solid #2f7a6d;border-radius:999px;padding:6px 14px;font-size:15px}
+.nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.sub{color:var(--mute);margin-bottom:20px;max-width:680px}
+.chk{display:grid;gap:10px}
+.chk label{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:16px;padding:14px 16px;cursor:pointer;min-height:44px}
+.chk input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--deep);flex:none}
+.chk span{display:grid}.chk small{color:var(--mute);font-size:15px}
+.verdict{margin-top:14px;padding:14px 18px;border-radius:16px;font-weight:600;background:var(--card)}
+.verdict.ok{background:var(--deep);color:#fff}
+.pr{display:grid;gap:16px}
+.pr article{border:1.5px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px}
+.pr header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pr .use{color:var(--mute);font-size:15px}
+pre{margin:0;white-space:pre-wrap;background:var(--card);border-radius:12px;padding:14px;font:15.5px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif}
+pre mark{background:var(--lime);color:var(--deep);border-radius:4px;padding:0 3px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--deep);color:#fff;cursor:pointer}
+button.done{background:var(--lime);color:var(--deep)}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.calc label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
+.calc input{font:inherit;font-size:18px;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.res{margin-top:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.res b{font-size:clamp(40px,8vw,60px);line-height:1;color:var(--deep)}
+:root[data-theme=dark] .res b{color:var(--lime)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .res b{color:var(--lime)}}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rules div{border-left:4px solid var(--coral);padding:4px 0 4px 14px;display:grid;gap:4px}
+.rules p{color:var(--mute);font-size:15.5px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tools a{display:grid;gap:4px;background:var(--card);border-radius:16px;padding:16px;color:var(--ink);text-decoration:none;min-height:44px}
+.tools span{color:var(--mute);font-size:15px}
+.alt{background:var(--card)}
+.alt .tools a{background:var(--bg)}
+footer{color:var(--mute);font-size:14.5px;border-top:1px solid var(--line)}
+footer p+p{margin-top:6px}
+@media(max-width:640px){.steps,.calc,.rules,.tools{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<section class="band top"><div class="in">
+<p class="who" id="who"></p>
+<h1 id="h1"></h1>
+<p class="lead" id="lead"></p>
+<div class="steps" id="steps"></div>
+<nav class="nav" id="nav"></nav>
+</div></section>
+<section class="band" id="check"><div class="in"><h2 id="checkH"></h2><p class="sub" id="checkSub"></p><div class="chk" id="chk"></div><p class="verdict" id="verdict" aria-live="polite"></p></div></section>
+<section class="band alt" id="prompts"><div class="in"><h2 id="promptsH"></h2><p class="sub" id="promptsSub"></p><div class="pr" id="pr"></div></div></section>
+<section class="band" id="time"><div class="in"><h2 id="timeH"></h2><p class="sub" id="timeSub"></p><div class="calc" id="calc"></div>
+<div class="res" aria-live="polite"><b id="hrs">0</b><span id="hrsTxt"></span></div><p class="sub" id="timeNote" style="margin-top:8px"></p></div></section>
+<section class="band alt" id="rules"><div class="in"><h2 id="rulesH"></h2><div class="rules" id="rl"></div></div></section>
+<section class="band" id="tools"><div class="in"><h2 id="toolsH"></h2><p class="sub" id="toolsSub"></p><div class="tools" id="tl"></div></div></section>
+<footer class="band"><div class="in" id="foot"></div></footer>
+<script>
+/* ===== EDIT THIS BLOCK ONLY. Every section is optional: set it to null to hide it. =====
+   [ช่องเติม] in a prompt is highlighted for the reader to replace. Sample content below is the
+   SME/AI talk: replace all of it. Speaker name and affiliation: what the user typed, never a default. */
+const D={
+ id:"talk-handout",                                    // localStorage key prefix: one per handout
+ speaker:"ชื่อผู้บรรยาย", affiliation:"หน่วยงานของผู้บรรยาย", talk:"ชื่อการบรรยาย",
+ title:"เริ่มใช้ AI กับร้าน<br>ได้พรุ่งนี้ ใน 3 ขั้น",
+ lead:"ให้ AI เสนอ ให้คนตัดสิน เริ่มจากงานเดียวที่ทำซ้ำทุกวัน ลองหนึ่งสัปดาห์ แล้วจับเวลาดูว่าคุ้มไหม",
+ steps:[["เลือกงานเดียว","งานที่ทำซ้ำทุกวัน และผ่านเช็กลิสต์ 4 ข้อด้านล่าง"],
+        ["ลองแผนฟรี 1 สัปดาห์","ใช้คำสั่งพร้อมใช้ด้านล่าง ใส่ข้อมูลร้าน ไม่ใส่ข้อมูลลูกค้า"],
+        ["จับเวลาก่อน–หลัง","จดเวลาต่องาน และจำนวนครั้งที่ AI ผิด แล้วค่อยขยาย"]],
+ check:{h:"งานแรกต้องผ่าน 4 ข้อ",sub:"ติ๊กเมื่องานที่คิดไว้ผ่านข้อนั้น ถ้าครบทุกข้อ เริ่มได้เลย",
+        pass:"ผ่านครบทุกข้อ เริ่มงานนี้ได้เลย",part:"ผ่าน {n} จาก {t} ข้อ ลองหางานที่ผ่านครบก่อน",
+        items:[["ทำซ้ำบ่อย","ทุกวันหรือทุกสัปดาห์ ยิ่งซ้ำยิ่งคุ้ม"],["คำตอบอยู่ในข้อมูลร้าน","เมนู ราคา คิว กติกา มีเขียนไว้แล้ว"],
+               ["ผิดแล้วคนตรวจทัน","มีคนอ่านก่อนถึงลูกค้าหรือก่อนจ่ายเงิน"],["วัดผลได้","จับเวลาก่อน–หลัง นับจำนวนที่ผิดได้"]]},
+ prompts:{h:"คำสั่ง AI พร้อมใช้",sub:"กด \"คัดลอก\" แล้ววางในแชต AI แก้ส่วนที่ไฮไลต์เป็นข้อมูลของคุณ อ่านและแก้คำตอบทุกครั้งก่อนใช้",
+        items:[["ร่างโพสต์ขายของ","แนบรูปสินค้าไปด้วย","เขียนโพสต์ LINE สั้น ๆ 3 แบบ สำหรับขาย [ชื่อสินค้า] ของร้าน [ชื่อร้าน]\nราคา [ราคา] บาท\nน้ำเสียงเป็นกันเอง ไม่เกิน 4 บรรทัดต่อแบบ ห้ามใส่ข้อมูลที่ไม่มีในข้อความนี้"],
+               ["สรุปเอกสาร","แนบไฟล์ที่ตัดข้อมูลส่วนบุคคลออกแล้ว","สรุปไฟล์ที่แนบเป็นภาษาง่าย ๆ ไม่เกิน 5 ข้อ สำหรับ [ใครจะอ่าน]\nใช้เฉพาะข้อมูลในไฟล์ ถ้าไม่แน่ใจให้บอกว่าไม่แน่ใจ"]]},
+ calc:{h:"คิดเวลาที่ประหยัดได้",sub:"ใส่ตัวเลขที่จับเวลาจริง ก่อนใช้และหลังใช้ 1 สัปดาห์",
+       before:["ก่อนใช้ (นาทีต่องาน)",15],after:["หลังใช้ รวมเวลาตรวจ (นาทีต่องาน)",5],per:["ทำกี่ครั้งต่อสัปดาห์",40],
+       unit:"ชั่วโมงต่อเดือน ที่ได้คืน",none:"ชั่วโมงต่อเดือน (หลังใช้ยังไม่เร็วขึ้น)",note:"ตัวเลขเริ่มต้นเป็นตัวอย่าง คิดเดือนละ 4.3 สัปดาห์"},
+ rules:{h:"กติกาก่อนใช้งานจริง",items:[["คนอนุมัติ","ราคา คืนเงิน โปรโมชัน ต้องผ่านคนทุกครั้ง"],["ไม่วางข้อมูลลูกค้า","ตัดชื่อ เบอร์ ที่อยู่ ออกก่อน ข้อมูลเหล่านี้อยู่ใต้ PDPA"]]},
+ tools:{h:"เครื่องมือที่เริ่มได้ฟรี",sub:"ชื่อเครื่องมือเป็นตัวอย่าง ไม่ได้รับรอง",
+        items:[["ChatGPT","https://chatgpt.com/","เขียน สรุป ตอบคำถาม"],["Gemini","https://gemini.google.com/","ใช้กับ Gmail และ Google Drive"],["Claude","https://claude.ai/","อ่านเอกสารยาว สรุปไฟล์"]]},
+ foot:["ข้อมูลราคาและฟีเจอร์ ณ วันที่ทำเอกสาร อาจเปลี่ยนได้ ตรวจที่หน้าเว็บทางการก่อนสมัคร"]
+};
+/* ===== END OF EDIT BLOCK ===== */
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const txt=(id,v)=>{$(id).textContent=v||""};
+const hide=id=>{$(id).hidden=true;const a=document.querySelector(`#nav a[href="#${id}"]`);if(a)a.remove()};
+txt("who",`เอกสารประกอบการบรรยาย · ${D.talk} · ${D.speaker}`);
+$("h1").innerHTML=esc(D.title).replace(/&lt;br&gt;/g,"<br>");txt("lead",D.lead);
+document.title=D.title.replace(/<br>/g," ");
+$("steps").innerHTML=(D.steps||[]).map((s,i)=>`<div><b>${i+1}</b><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join("");
+const secs=[["check","เช็กลิสต์"],["prompts","คำสั่งพร้อมใช้"],["time","คิดเวลา"],["rules","กติกา"],["tools","เครื่องมือ"]];
+const has={check:D.check,prompts:D.prompts,time:D.calc,rules:D.rules,tools:D.tools};
+$("nav").innerHTML=secs.filter(s=>has[s[0]]).map(s=>`<a href="#${s[0]}">${s[1]}</a>`).join("");
+for(const [id] of secs)if(!has[id])hide(id);
+if(D.check){const C=D.check,K=D.id+"-chk";txt("checkH",C.h);txt("checkSub",C.sub);
+ let sv={};try{sv=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+ $("chk").innerHTML=C.items.map((c,i)=>`<label for="c${i}"><input type="checkbox" id="c${i}" ${sv[i]?"checked":""}><span><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span></label>`).join("");
+ const up=()=>{const v=C.items.map((_,i)=>$("c"+i).checked),n=v.filter(Boolean).length,t=v.length;
+  $("verdict").textContent=n===t?C.pass:C.part.replace("{n}",n).replace("{t}",t);$("verdict").className="verdict"+(n===t?" ok":"");
+  try{localStorage.setItem(K,JSON.stringify({...v}))}catch(e){}};
+ $("chk").addEventListener("change",up);up()}
+if(D.prompts){const P=D.prompts.items;txt("promptsH",D.prompts.h);txt("promptsSub",D.prompts.sub);
+ $("pr").innerHTML=P.map((p,i)=>`<article><header><div><h3>${i+1}. ${esc(p[0])}</h3><p class="use">${esc(p[1])}</p></div><button type="button" id="cp${i}" data-i="${i}">คัดลอก</button></header><pre>${esc(p[2]).replace(/\[([^\]]+)\]/g,"<mark>[$1]</mark>")}</pre></article>`).join("");
+ $("pr").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;let ok=false;
+  try{await navigator.clipboard.writeText(P[b.dataset.i][2]);ok=true}catch(err){const r=document.createRange();r.selectNodeContents(b.closest("article").querySelector("pre"));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  b.textContent=ok?"คัดลอกแล้ว":"เลือกข้อความแล้ว กดคัดลอกเอง";b.classList.add("done");setTimeout(()=>{b.textContent="คัดลอก";b.classList.remove("done")},2500)})}
+if(D.calc){const c=D.calc;txt("timeH",c.h);txt("timeSub",c.sub);txt("timeNote",c.note);
+ $("calc").innerHTML=["before","after","per"].map(k=>`<label for="${k}">${esc(c[k][0])}<input id="${k}" type="number" inputmode="decimal" min="0" value="${+c[k][1]}"></label>`).join("");
+ const num=id=>Math.max(0,parseFloat($(id).value)||0);
+ const calc=()=>{const h=(num("before")-num("after"))*num("per")*4.3/60;$("hrs").textContent=h>0?h.toLocaleString("th-TH",{maximumFractionDigits:1}):"0";txt("hrsTxt",h>0?c.unit:c.none)};
+ $("calc").addEventListener("input",calc);calc()}
+if(D.rules){txt("rulesH",D.rules.h);$("rl").innerHTML=D.rules.items.map(r=>`<div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join("")}
+if(D.tools){txt("toolsH",D.tools.h);txt("toolsSub",D.tools.sub);$("tl").innerHTML=D.tools.items.map(t=>`<a href="${esc(t[1])}"><b>${esc(t[0])}</b><span>${esc(t[2])}</span></a>`).join("")}
+$("foot").innerHTML=[`เอกสารประกอบการบรรยาย "${esc(D.talk)}" โดย ${esc(D.speaker)} ${esc(D.affiliation)}`,...(D.foot||[]).map(esc)].map(t=>`<p>${t}</p>`).join("");
+}
+</script>
+</body>
+</html>
