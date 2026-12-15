@@ -1,6 +1,6 @@
 ---
 name: talk-slides
-description: Slides for EXTERNAL talks - an invited talk, keynote, seminar, open house, training or panel for business owners, SMEs, government agencies, industry or the public (not regular university classes). Builds one offline HTML deck in the dark-cover / white-page keynote style of the SME talk "ประยุกต์ใช้ AI ยกระดับการแข่งขันสำหรับ SMEs" (Nov 2026) - real-story opening, one running example, explainer animations, sourced numbers, QR handout - plus the speaker script and handout when wanted. Use it whenever the user asks for slides for a talk outside class - "ทำสไลด์บรรยาย", "ได้รับเชิญเป็นวิทยากร", "สไลด์งานสัมมนา", "บรรยายพิเศษ", "keynote", "สไลด์ไปพูดที่ …", "สไลด์ให้ผู้ประกอบการ", "สไลด์อบรม SME", "งาน open house" - or revises such a deck or its script (including "ใส่ animation", "เลื่อนอธิบายให้เห็นภาพ", "ทำเป็นภาพเคลื่อนไหว"), even if they only say "ทำ slide" for an event. Not for course lectures or executive/data reports (use a lecture or report skill if one is installed).
+description: Slides for EXTERNAL talks - an invited talk, keynote, seminar, open house, training or panel for business owners, SMEs, government agencies, industry or the public (not regular university classes). Builds one offline HTML deck in a dark-cover / white-page keynote style - real-story opening, one running example, explainer animations, sourced numbers, QR handout - plus the speaker script and handout when wanted. Use it whenever the user asks for slides for a talk outside class - "ทำสไลด์บรรยาย", "ได้รับเชิญเป็นวิทยากร", "สไลด์งานสัมมนา", "บรรยายพิเศษ", "keynote", "สไลด์ไปพูดที่ …", "สไลด์ให้ผู้ประกอบการ", "สไลด์อบรม SME", "งาน open house" - or revises such a deck or its script (including "ใส่ animation", "เลื่อนอธิบายให้เห็นภาพ", "ทำเป็นภาพเคลื่อนไหว"), even if they only say "ทำ slide" for an event. Not for course lectures or executive/data reports (use a lecture or report skill if one is installed).
 ---
 
 # Talk Slides
@@ -14,21 +14,22 @@ Paths are relative to this skill's base directory.
 
 ## 0. Before the first use
 
-- **Speaker profile:** read `speaker.md`. If it still holds the `<…>` placeholders, ask the user for the
-  speaker's name, title, affiliation, default accent and words that must never appear (e-mail, client
-  names), write them into `speaker.md`, and use them in every `Talk(...)` and `forbid=` list.
-  "The speaker" in this skill means the person in `speaker.md`.
+- **Speaker profile:** read `speaker.md` for the default accent, words that must never appear
+  (e-mail, client names) and projects that can be told as stories. If it still holds `<…>`
+  placeholders, ask for those once and write them in. It holds no name: the speaker's name and
+  affiliation are typed by the user for every deck (§1).
 - **Checker setup (once per machine):** `check_talk.py` and `capture_steps.py` need Playwright,
   Chromium and Pillow. If `python3 -c "import playwright"` fails, install into a venv in the work folder:
   `python3 -m venv work/.venv && work/.venv/bin/pip install -r <skill>/requirements.txt &&
   work/.venv/bin/python -m playwright install chromium`, then run the checkers with `work/.venv/bin/python`.
+  On Windows the paths are `work\.venv\Scripts\pip` and `work\.venv\Scripts\python`.
   Building the deck itself needs only Python 3.
 
 ## What is in the skill
 
 | File | Use |
 |---|---|
-| `speaker.md` | The speaker's name, affiliation, accent and forbidden words: filled once, used in every deck |
+| `speaker.md` | Default accent, forbidden words and own projects: filled once, used in every deck (no name: asked per deck) |
 | `requirements.txt` | Python packages for the checkers (Playwright, Pillow) |
 | `scripts/talkkit.py` | Python builder: `Talk` (cover, slide, divider, statement, closing, build), icons, QR, CSS-3D helpers |
 | `scripts/example_talk.py` | A 7-slide talk that builds and passes the check; copy it to start |
@@ -42,11 +43,17 @@ Paths are relative to this skill's base directory.
 | `references/scene-calls.md` | One demo call of every builder (a neutral online-shop example), to see the shape of the arguments |
 | `scripts/capture_steps.py` | Screenshots one slide after every click and at set times, plus a montage, to check motion |
 | `references/script-and-handout.md` | Speaker script document, handout page + QR, pre-talk checklist |
-| `assets/` | `talk.css`, `fonts.css` (IBM Plex Sans Thai, embedded), `runtime.js`, `three.r149.min.js`, `icons.json`, `scenes/*.example.js` |
+| `assets/` | `talk.css`, `fonts.css` (IBM Plex Sans Thai, embedded), `fonts-google-sans.css` (Google Sans, embedded, for `font="google-sans"`), `runtime.js`, `three.r149.min.js`, `icons.json`, `scenes/*.example.js` |
 
 ## 1. Collect the brief (one round of questions)
 
-Ask only for what the request does not already give:
+Ask only for what the request does not already give, except the first two items, which are always asked:
+- **The speaker's name and title exactly as it should appear on the cover, and the affiliation line.**
+  The user types them for every deck. Never fill them in yourself: not from `speaker.md`, an earlier
+  deck, the examples or the user's account. Until the user answers, use `ชื่อผู้บรรยาย` (the checker
+  warns while it is there).
+- **Font**, as a choice: IBM Plex Sans Thai (default, rounder Thai with loops) or Google Sans
+  (loopless modern Thai). Pass the answer as `font="plex"` or `font="google-sans"`.
 - Event name, date, time slot and venue; who the audience is; the title the organiser announced
 - Length (default 60 min = ~50 speaking + 10 Q&A) and what the speakers before and after cover
 - What the audience should do after the talk (the "start tomorrow" slide is built from it)
@@ -78,8 +85,8 @@ variable, or through the path written in `SKILL_SCRIPTS` at its top: set one of 
 directory shown when the skill loaded + `/scripts`. Then write the talk:
 
 ```python
-t = Talk(title=..., event=..., date="13 พ.ย. 2569", speaker="<name from speaker.md>",
-         affiliation="<affiliation from speaker.md>", accent="#F5A524")
+t = Talk(title=..., event=..., date="13 พ.ย. 2569", speaker="<name the user typed>",
+         affiliation="<affiliation the user typed>", accent="#F5A524", font="plex")
 t.cover(kicker, title, sub=None, art="", notes="", steps=False)
 t.slide(body_html, notes="", src=None, concept=None, steps=False, dark=False, cls="", accent=None)
 #   body_html usually starts with t.head(headline); cls="static" for reference-only pages
@@ -113,6 +120,10 @@ network once on a new machine: Lucide icons beyond the bundled set come from the
   fill and as a highlighter behind black text on white slides, never as text on white (too faint).
   Red and green keep their meaning (wrong/right). Use it when the user asks for this palette or a
   black-and-yellow look; in your own new CSS follow the same rule.
+- Font: default is IBM Plex Sans Thai. `Talk(..., font="google-sans")` switches the whole deck,
+  notes and canvas scenes to Google Sans (Thai + Latin, weights 400–700, embedded so the deck
+  stays offline). Use the font the user chose in the brief. In your own CSS write
+  `"IBM Plex Sans Thai"` as usual: the build swaps it for the chosen font.
 - Short slots (20–30 min) and talks without an own project: content-rules §5 says what to drop.
 - Icons: `{{ic:name}}` with Lucide names (lucide.dev). One functional icon per card or step. The token
   renders as `<span class="ico"><svg>…</svg></span>`: in your own CSS size the wrapper

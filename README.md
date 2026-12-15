@@ -10,7 +10,7 @@ with a QR code to a handout.
 
 1. Copy this folder (named `talk-slides`) into your skills folder (for Claude Code: `~/.claude/skills/` or a project's
    `.claude/skills/`).
-2. Fill in `speaker.md` (or let Claude ask you on first use).
+2. Optional: fill in `speaker.md` (accent, forbidden words). Claude asks for the speaker name and the font (IBM Plex Sans Thai or Google Sans) for every deck.
 3. Optional, for the checkers: `pip install -r requirements.txt && python -m playwright install chromium`.
 
 Then ask, for example: "ทำสไลด์บรรยายเรื่อง AI สำหรับ SME 60 นาที".

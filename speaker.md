@@ -1,10 +1,9 @@
 # Speaker profile
 
 Fill this in once. Claude reads it before building any deck (SKILL.md §0) and asks for anything still
-in `<…>`. Nothing here is shown on a slide except the name, title and affiliation.
+in `<…>`. Nothing here is shown on a slide. The speaker's name and affiliation are not kept here:
+Claude asks for them, and for the font, at the start of every deck.
 
-- Name as shown on the cover: `<เช่น ผศ.ดร.ชื่อ นามสกุล>`
-- Affiliation (one line): `<เช่น สาขาวิชา… คณะ… มหาวิทยาลัย…>`
 - Default accent (hex): `#F5A524` (or set `theme="electric"` for black and yellow)
 - Usual audiences: `<เช่น ผู้ประกอบการ SME, หน่วยงานรัฐ>`
 - Forbidden words (never on slides or in notes, one per line in `work/forbid.txt`):

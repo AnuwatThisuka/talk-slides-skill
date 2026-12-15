@@ -13,7 +13,7 @@ from talkkit import Talk, box, floor, model, plane  # noqa: E402
 
 t = Talk(title="ตัวอย่าง talk", event="ชื่องาน", date="1 ม.ค. 2570",
          speaker="ชื่อผู้บรรยาย",
-         affiliation="หน่วยงานของผู้บรรยาย")  # from speaker.md
+         affiliation="หน่วยงานของผู้บรรยาย")  # typed by the user in the brief
 
 art = model(floor(900, 900)
             + "".join(plane(0, 0, 2, 372, 8, d, cls="wire3", style=f"--c:{t.accent};") for d in (-143.75, -36.25, 143.75, 36.25))

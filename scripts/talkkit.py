@@ -14,7 +14,7 @@ Usage (in the talk's own build script, e.g. work/talk.py):
     t.build("out.html")
 
 Body HTML may use tokens:  {{ic:lucide-name}}  {{ic:name|extra-class}}  {{qr:https://...}}
-Network: icons not in assets/icons.json are read from ~/.cache/talk-slides (or ~/.cache/npkit) and, on
+Network: icons not in assets/icons.json are read from ~/.cache/talk-slides and, on
 first use, downloaded from the npm registry (lucide-static); {{qr:}} pip-installs segno into
 ~/.cache/talk-slides/pylib. Offline machines need both caches filled beforehand.
 Click steps (data-s="1".."n") are kept only on slides added with steps=True (3D / scene slides);
@@ -43,10 +43,9 @@ _ICONS = json.loads(_read("icons.json"))
 
 
 def _lucide_dirs():
-    for d in (os.path.join(CACHE, "package", "icons"),
-              os.path.expanduser("~/.cache/npkit/package/icons")):
-        if os.path.isdir(d):
-            yield d
+    d = os.path.join(CACHE, "package", "icons")
+    if os.path.isdir(d):
+        yield d
 
 
 def _fetch_lucide():
@@ -147,14 +146,24 @@ def model(inner, height=600, rx=60, rz=-28, sway=6, k=1.0, cy="55%", cls="", sty
 class Talk:
     THEMES = {"electric": "#FFD60A"}   # name -> its single accent
 
-    def __init__(self, title, event, date, speaker, affiliation="", accent=None, lang="th", theme=None):
-        """theme=None: the SME-talk look (amber/teal/violet/blue accents per Part).
+    FONTS = {"plex": ("fonts.css", '"IBM Plex Sans Thai"'),
+             "google-sans": ("fonts-google-sans.css", '"Google Sans"')}
+
+    def __init__(self, title, event, date, speaker, affiliation="", accent=None, lang="th", theme=None,
+                 font="plex"):
+        """font="plex" (IBM Plex Sans Thai, default) or "google-sans" (Google Sans, Thai + Latin); both embedded.
+        theme=None: the SME-talk look (amber/teal/violet/blue accents per Part).
         theme="electric": Black #111111 · Graphite #4A4A4A · Electric Yellow #FFD60A, one accent for the
         whole deck (per-slide accent= is overridden), yellow as highlighter on white slides."""
         global BOX_COLOR
         if theme and theme not in self.THEMES:
             raise SystemExit(f"unknown theme {theme}; choose from {list(self.THEMES)}")
         self.theme = theme
+        if not (speaker or "").strip():
+            raise SystemExit("speaker is empty: ask the user to type the name shown on the cover")
+        if font not in self.FONTS:
+            raise SystemExit(f"unknown font {font}; choose from {list(self.FONTS)}")
+        self.font = font
         accent = accent or (self.THEMES[theme] if theme else "#F5A524")
         if theme == "electric":
             BOX_COLOR = "#4A4A4A"
@@ -294,11 +303,13 @@ class Talk:
                 raise SystemExit(("talk.css" if k == 0 else f"t.css() block {k}") + " has unbalanced braces: "
                                  "the rules after it would be ignored by the browser")
         theme_css = _read(f"themes/{self.theme}.css") if self.theme else ""
-        css = _read("fonts.css") + "\n" + _read("talk.css") + "\n" + theme_css + "\n" + "\n".join(self.extra_css)
+        ffile, fam = self.FONTS[self.font]
+        swap = lambda x: x.replace('"IBM Plex Sans Thai"', fam)  # also reaches t.css() and canvas fonts in scenes
+        css = _read(ffile) + "\n" + swap(_read("talk.css") + "\n" + theme_css + "\n" + "\n".join(self.extra_css))
         js = "<script>" + _read("runtime.js") + "</script>"
         if self.three or any("THREE" in s for s in self.scripts):
             js += "<script>" + _read("three.r149.min.js") + "</script>"
-        js += "".join(f"<script>{s}</script>" for s in self.scripts)
+        js += "".join(f"<script>{swap(s)}</script>" for s in self.scripts)
         doc = (f'<!doctype html><html lang="{self.lang}"><head><meta charset="utf-8">'
                f'<meta name="viewport" content="width=device-width,initial-scale=1">'
                f'<title>{_html.escape(self.title)}</title><style>{css}</style></head><body>{sprite}'
