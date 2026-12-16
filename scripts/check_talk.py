@@ -53,7 +53,7 @@ PROBE = r"""
   if (s.querySelector('.hd .kk')) warn.push('sub-heading (.kk) found: house style is headline only; fold its key term into the headline');
   const body = [...s.querySelectorAll(':scope > *:not(.src):not(.ft):not(aside):not(.concept)')].map(e => e.innerText).join(' ').replace(/\s+/g,' ');
   if (body.length > 850) warn.push(`dense: ${body.length} characters`);
-  if (s.querySelector('.hd') && !s.querySelector('.src,.concept,.csr,.kavsrc') &&
+  if (s.querySelector('.hd') && !s.querySelector('.src,.concept,.csr') &&
       /\d[\d,.]*\s*(%|บาท|ล้าน|พัน|หมื่น|แสน|เท่า|ดอลลาร์|ชั่วโมง|นาที|คน|ราย)|\d{3,}/.test(body))
     warn.push('numbers on the slide but no src= (or concept= label for made-up numbers): every number needs its source (ignore if the source is written inside the slide text)');
   if (s.querySelector('[data-s]') && !s.querySelector('.m3,.w3,canvas,[data-scene]')) warn.push('click steps on a slide without a 3D/scene element (mark an explainer scene with data-scene)');
